@@ -1,0 +1,49 @@
+Maximize 
+F(x1,x2,x3,x4)=2x1x2x3x4-4x1x2x3-2x2x3x4-x1x2-x3x4+(x1)^2+(x2)^2+(x3)^2+(x4)^2-2x1-4x2+4x3-2x4
+1<=x1<=3,0<=x2<=5,1<=x3<=-2,0<=x4<=4
+mutation probability = 0.25 cross-over probability = 0.80 population size=50
+generation=100 selection by Roulette wheel(No eliitism) 4 strings per chromonose, with 10 byte length each.
+1. plot the best fitness per Generation 
+2. plot the best fitness so far(convergence)
+Note: Use shifting to handle negative fitness
+use R to compute the Problem and use Python to visualise the data
+
+# Verify the file was written
+if(file.exists(file_path)) {
+  cat("\n✓ Data successfully written to:", file_path, "\n")
+  cat("  Final file size:", file.info(file_path)$size, "bytes\n")
+  
+  # Show the first few lines of the file
+  cat("\nFirst few lines of the CSV file:\n")
+  first_lines <- readLines(file_path, n = 5)
+  for(line in first_lines) {
+    cat("  ", line, "\n")
+  }
+} else {
+  cat("\n✗ ERROR: File was not created!\n")
+}
+
+# Alternative method using file.create() if the above doesn't work
+cat("\n--- Alternative method ---\n")
+alt_file_path <- "C:/Users/acer/Documents/ga_results_alt.csv"
+
+# Create empty file
+file.create(alt_file_path)
+cat("Alternative file created:", alt_file_path, "\n")
+
+# Write data to the empty file
+write.csv(ga_results, alt_file_path, row.names = FALSE)
+
+if(file.exists(alt_file_path)) {
+  cat("✓ Alternative file successfully written!\n")
+  cat("  File size:", file.info(alt_file_path)$size, "bytes\n")
+}
+
+cat("\n=== INSTRUCTIONS ===\n")
+cat("To open the file from Command Prompt, use:\n")
+cat('start "" "C:\\Users\\acer\\Documents\\ga_results.csv"\n')
+cat('\nOr:\n')
+cat('cd C:\\Users\\acer\\Documents\n')
+cat('start ga_results.csv\n')
+
+print("GA Completed")
